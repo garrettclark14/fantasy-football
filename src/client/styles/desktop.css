@@ -1,5 +1,5 @@
 /* Desktop shell */
-.topbar { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 18px; padding: 10px 20px 8px; background: linear-gradient(180deg, rgba(0,0,0,.65), rgba(0,0,0,.2)); }
+.topbar { display: grid; grid-template-columns: auto 1fr auto auto auto; align-items: center; gap: 18px; padding: 10px 20px 8px; background: linear-gradient(180deg, rgba(0,0,0,.65), rgba(0,0,0,.2)); }
 .mainnav { display: flex; justify-content: center; gap: 0; background: linear-gradient(180deg, rgba(30,33,40,.85), rgba(10,11,14,.9)); border-radius: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); overflow: hidden; justify-self: center; }
 .navtab { display: grid; justify-items: center; gap: 2px; padding: 8px 18px 6px; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: #dfe4ea; border-right: 1px solid rgba(255,255,255,.07); min-width: 92px; }
 .navtab:last-child { border-right: 0; }

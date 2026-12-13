@@ -275,7 +275,7 @@ export function RedZonePage() {
     <div className="page">
       <h1 className="page-title display"><span className="chrome">LEAGUE</span> <span className="redmetal">REDZONE</span></h1>
       <div className="redzone-grid wide">{activeMatchups(state).map((m) => <MatchupCard key={m.id} s={state} m={m} onSelect={go} />)}</div>
-      <p className="dim"><Link to="/tv" className="gold">Open TV mode →</Link> for a fullscreen auto-rotating broadcast.</p>
+      <p className="dim"><a href={`/tv${window.location.search}`} target="_blank" rel="opener" className="gold">Open TV mode in a new window →</a> for a fullscreen auto-rotating broadcast.</p>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 /* Television mode: autonomous fullscreen broadcast with rotation + spotlight. */
 import { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useLeague } from '../api';
 import { activeMatchups, eventDescription, fmt, roundTitle, shortName, signed, team } from '../select';
 import { MatchupCard, BiggestPlay, ActivityTicker, StatusPill } from '../components/Broadcast';
@@ -11,6 +12,10 @@ import { BRAND } from '../brand';
 
 export function TVMode() {
   const { state } = useLeague();
+  const navigate = useNavigate();
+  // TV mode usually opens in its own window; Home closes that window, or goes back to the dashboard.
+  const goHome = () => { if (window.opener && !window.opener.closed) window.close(); else navigate('/'); };
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.fullscreenElement) goHome(); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); });
   const ms = useMemo(() => (state ? activeMatchups(state) : []), [state]);
   const [i, setI] = useState(0);
   const [spot, setSpot] = useState<{ id: string; until: number } | null>(null);
@@ -33,6 +38,7 @@ export function TVMode() {
         <Brand compact />
         <h1 className="display tv-title"><span className="chrome">{BRAND}</span> <span className="redmetal">REDZONE</span></h1>
         <div className="tv-week"><b className="display">{rt.weeks}</b><span>{rt.label}</span></div>
+        <button className="tab tv-fs" onClick={goHome} title="Back to the dashboard (Esc)">← Home</button>
         <button className="tab tv-fs" onClick={() => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {})}>Fullscreen</button>
       </header>
       <StatusStrip compact />

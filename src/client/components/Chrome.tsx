@@ -49,6 +49,7 @@ export function TopNav() {
           <div className="wb2">{rt.label}</div>
         </div>
       )}
+      <a href={`/tv${typeof window !== 'undefined' ? window.location.search : ''}`} target="_blank" rel="opener" className="gear" aria-label="Open TV mode in a new window" title="TV mode (opens a new window)"><Icon name="tv" size={28} /></a>
       <Link to="/admin" className="gear" aria-label="Commissioner settings"><Icon name="gear" size={28} /></Link>
     </header>
   );

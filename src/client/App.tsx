@@ -52,7 +52,9 @@ function MobileShell({ children }: { children: React.ReactNode }) {
         <MatchupDrawerList onPick={() => setOpen(false)} />
         <div className="drawer-links">
           {[['/brackets', 'trophy', 'Brackets'], ['/standings', 'standings', 'Standings'], ['/teams', 'teams', 'Teams'], ['/awards', 'awards', 'Awards'], ['/history', 'history', 'History'], ['/tv', 'tv', 'TV Mode'], ['/admin', 'gear', 'Commissioner']].map(([to, ic, l]) => (
-            <Link key={to} to={to} className="drawer-link"><Icon name={ic} size={22} /> {l}</Link>
+            to === '/tv'
+              ? <a key={to} href={`/tv${location.search}`} target="_blank" rel="opener" className="drawer-link"><Icon name={ic} size={22} /> {l}</a>
+              : <Link key={to} to={to} className="drawer-link"><Icon name={ic} size={22} /> {l}</Link>
           ))}
         </div>
       </nav>

@@ -67,7 +67,7 @@
 /* TV */
 .tv-root, .tv-root body { overflow: hidden; }
 .tv { height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; overflow: hidden; }
-.tv-head { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 18px; padding: 8px 20px; }
+.tv-head { display: grid; grid-template-columns: auto 1fr auto auto auto; align-items: center; gap: 18px; padding: 8px 20px; }
 .tv-title { margin: 0; text-align: center; font-size: clamp(36px, 4vw, 80px); transform: skewX(-6deg); }
 .tv-week { text-align: center; padding: 4px 14px; border-radius: 10px; box-shadow: var(--glow-red); background: rgba(80,5,5,.5); }
 .tv-week b { display: block; font-size: 26px; line-height: 1; } .tv-week span { font-size: 13px; }
