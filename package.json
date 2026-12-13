@@ -1,0 +1,42 @@
+{
+  "name": "fantasy-redzone",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RedZone: a live playoff broadcast site for your ESPN fantasy football league",
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c red,yellow \"tsx watch src/server/main.ts\" \"vite\"",
+    "build": "vite build",
+    "start": "vite build && tsx src/server/main.ts",
+    "serve": "tsx src/server/main.ts",
+    "demo": "vite build && tsx src/server/main.ts --simulate",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "screenshots": "tsx scripts/screenshots.ts",
+    "setup": "tsx scripts/setup.ts",
+    "deploy:fly": "tsx scripts/deploy-fly.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

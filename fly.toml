@@ -1,0 +1,37 @@
+# Fly.io settings for RedZone. "npm run deploy:fly" fills in the app name and does the rest.
+# Docs: https://fly.io/docs/reference/configuration/
+
+app = 'your-redzone-app'
+primary_region = 'iad'
+
+[build]
+
+[env]
+  HOST = '0.0.0.0'
+  NODE_ENV = 'production'
+  PORT = '8787'
+
+# Scores, commissioner settings and history live on this 1 GB volume.
+[[mounts]]
+  source = 'redzone_data'
+  destination = '/app/data/runtime'
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  # Always on, so the site keeps polling ESPN during games even when nobody is watching.
+  auto_stop_machines = 'off'
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '20s'
+    method = 'GET'
+    path = '/api/health'
+
+[[vm]]
+  memory = '512mb'
+  cpu_kind = 'shared'
+  cpus = 1

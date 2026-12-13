@@ -1,0 +1,9 @@
+node_modules
+dist
+data/runtime
+.e2e-data
+test-results
+docs/screenshots
+.git
+.admin-token.txt
+.env
