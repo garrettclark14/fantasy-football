@@ -139,11 +139,15 @@ function reconcile(periods: Record<string, Record<string, TeamPeriod>>) {
 export function computeBiggest(events: ScoringEvent[], today: string, tz: string): LeagueState['biggestPlay'] {
   const todays = events.filter((e) => e.delta > 0 && dayKey(e.occurredAt ?? e.detectedAt, tz) === today);
   const pick = (starter: boolean): FeaturedPlay | null => {
+    // Starters on league rosters only (events are only created for rostered players). For the headline
+    // award only real NFL plays count, not unmatched stat updates.
     const pool = todays.filter((e) => e.starter === starter);
+    const verifiedOnly = starter;
     const verified = pool.filter((e) => e.kind === 'play' && e.play?.verified);
     const best = (arr: ScoringEvent[]) => arr.reduce<ScoringEvent | null>((m, e) => (!m || e.delta > m.delta ? e : m), null);
     const v = best(verified);
     if (v) return { event: v, label: 'verified-play', day: today };
+    if (verifiedOnly) return null;
     const u = best(pool.filter((e) => e.kind === 'update'));
     return u ? { event: u, label: 'scoring-update', day: today } : null;
   };

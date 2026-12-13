@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLeague } from '../api';
 import { activeMatchups, eventDescription, fmt, roundTitle, shortName, signed, team } from '../select';
 import { MatchupCard, BiggestPlay, ActivityTicker, StatusPill } from '../components/Broadcast';
-import { Scoreboard, WinProb, MatchupMeta, RosterTable } from '../components/Cast';
+import { Scoreboard, WinProb, MatchupMeta, RosterTable, EventList } from '../components/Cast';
 import { AlertOverlay, useAlertQueue } from '../components/Overlay';
 import { Brand, StatusStrip, SimBanner } from '../components/Chrome';
 import { ProLogo, PlayerHead } from '../components/Media';
@@ -57,6 +57,11 @@ export function TVMode() {
             {state.bracket.matchups.filter((m) => m.sides[0] && m.sides[1]).map((m) => (
               <div key={m.id} className="tvs-row"><span className={m.bracket === 'toilet' ? 'red' : 'gold'}>{m.id.startsWith('TB') ? 'TB' : m.id === 'KB-F' ? 'KB' : m.id === 'CH-3' ? '3RD' : 'CH'}</span><span>{team(state, m.sides[0]!.teamId)?.abbrev ?? ''} {fmt(m.sides[0]!.total, 1)}</span><span className="dim">–</span><span>{fmt(m.sides[1]!.total, 1)} {team(state, m.sides[1]!.teamId)?.abbrev ?? ''}</span><StatusPill m={m} s={state} /></div>
             ))}
+          </section>
+          <section className="panel tv-around">
+            <div className="panel-head display"><span className="chrome">AROUND THE LEAGUE</span></div>
+            <EventList s={state} empty="Scoring plays from the other matchups will appear here."
+              events={state.events.filter((e) => e.starter && e.matchupId !== featured?.id && e.delta !== 0).slice(0, 14)} />
           </section>
         </aside>
       </div>

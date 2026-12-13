@@ -190,10 +190,7 @@ export function BiggestPlay({ s, variant = 'wide' }: { s: LeagueState; variant?:
           <ProLogo proTeamId={e.proTeamId} size={42} />
           <div className="bg-pts"><div className="num pos">{signed(e.delta)}</div><div className="bg-unit">FANTASY PTS</div></div>
         </div>
-      ) : <div className="bg-empty">No qualifying plays yet today. Day boundary: midnight ET. Starters only{s.biggestPlay.bench ? '' : ''}.</div>}
-      {s.biggestPlay.bench && variant === 'wide' && (
-        <div className="bg-bench">Bench award: <b>{s.biggestPlay.bench.event.playerName}</b> {signed(s.biggestPlay.bench.event.delta)} ({team(s, s.biggestPlay.bench.event.teamId)?.name})</div>
-      )}
+      ) : <div className="bg-empty">No qualifying plays yet today. Starting players on league rosters only; day resets at midnight ET.</div>}
     </section>
   );
 }

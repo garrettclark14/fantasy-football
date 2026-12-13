@@ -64,7 +64,7 @@ describe('scoring events', () => {
     const play: NflPlay = { id: 'p2', gameId: gid, text: 'M.Evans 10 yard reception', typeId: '24', typeText: 'Pass Reception', yards: 10, scoringPlay: false, scoreValue: 0, quarter: 3, clock: '8:00', wallclock: T1, participants: [{ type: 'receiver', athleteId: '16737' }] };
     const s1 = buildState(s0, snap(withPoints(base, 6, 16737, 9.9), T1, { [gid]: [play] }), now(T1));
     expect(s1.events[0].kind).toBe('update');
-    expect(s1.biggestPlay.starter?.label).toBe('scoring-update');
+    expect(s1.biggestPlay.starter).toBeNull(); // headline award needs a real NFL play
   });
   it('flags bench scoring as non-starter and excludes it from the team total', () => {
     const s0 = buildState(null, snap(base, T0), now(T0));
