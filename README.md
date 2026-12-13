@@ -137,6 +137,21 @@ Then share `https://<your-app>.fly.dev` with the league. TV mode is at `/tv`.
 
 ---
 
+## Getting updates
+
+When a new version is pushed, update your copy and redeploy (your `redzone.config.json` and league data are kept):
+
+```bash
+git pull
+npm install
+npm run deploy:fly
+```
+
+Or tell Claude: "Pull the latest RedZone changes, run the tests, and redeploy to Fly." To get an email when updates
+ship, open the repo on GitHub and choose **Watch → Custom → Releases**.
+
+---
+
 ## Private leagues
 
 If your league isn't viewable publicly, ESPN needs two cookies from a league member's logged-in browser.
