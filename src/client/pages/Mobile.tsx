@@ -145,7 +145,7 @@ export function MatchupDrawerList({ onPick }: { onPick?: () => void }) {
   const groups: [string, BracketMatchup[], string][] = [['CHAMPIONSHIP', ms.filter((m) => m.bracket === 'championship' || m.bracket === 'third'), 'gold'], ['TOILET BOWL', ms.filter((m) => m.bracket === 'toilet' || m.bracket === 'kicker'), 'red']];
   return (
     <div className="drawer-matchups">
-      <Link to="/" onClick={onPick} className="drawer-all display"><Icon name="redzone" size={22} /> ALL GAMES</Link>
+      <Link to="/league" onClick={onPick} className="drawer-all display"><Icon name="redzone" size={22} /> ALL GAMES</Link>
       {groups.map(([label, list, tone]) => (
         <div key={label}>
           <div className={`drawer-group display ${tone}`}>{label}</div>

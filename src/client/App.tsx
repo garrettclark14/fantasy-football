@@ -9,6 +9,7 @@ import { MatchupDrawerList, MobileAllGames, MobileMatchup } from './pages/Mobile
 import { Awards, CeremonyPage, History, Matchups, PlayoffCentral, RedZonePage, RoadToGlory, RoadToThrone, Standings, TeamHQ, Teams } from './pages/Pages';
 import { TVMode } from './pages/TV';
 import { Admin } from './pages/Admin';
+import { ShamePage } from './pages/Shame';
 import { BRAND } from './brand';
 
 function useIsMobile() {
@@ -51,7 +52,7 @@ function MobileShell({ children }: { children: React.ReactNode }) {
       <nav className={`drawer ${open ? 'open' : ''}`} aria-label="Matchups and sections" aria-hidden={!open}>
         <MatchupDrawerList onPick={() => setOpen(false)} />
         <div className="drawer-links">
-          {[['/brackets', 'trophy', 'Brackets'], ['/standings', 'standings', 'Standings'], ['/teams', 'teams', 'Teams'], ['/awards', 'awards', 'Awards'], ['/history', 'history', 'History'], ['/tv', 'tv', 'TV Mode'], ['/admin', 'gear', 'Commissioner']].map(([to, ic, l]) => (
+          {[['/league', 'football', 'League'], ['/redzone', 'redzone', 'RedZone'], ['/brackets', 'trophy', 'Brackets'], ['/standings', 'standings', 'Standings'], ['/teams', 'teams', 'Teams'], ['/awards', 'awards', 'Awards'], ['/history', 'history', 'History'], ['/tv', 'tv', 'TV Mode'], ['/admin', 'gear', 'Commissioner']].map(([to, ic, l]) => (
             to === '/tv'
               ? <a key={to} href={`/tv${location.search}`} target="_blank" rel="opener" className="drawer-link"><Icon name={ic} size={22} /> {l}</a>
               : <Link key={to} to={to} className="drawer-link"><Icon name={ic} size={22} /> {l}</Link>
@@ -60,7 +61,7 @@ function MobileShell({ children }: { children: React.ReactNode }) {
       </nav>
       <main className="m-main">{children}</main>
       <nav className="m-tabs" aria-label="Primary">
-        {NAV.filter((n) => ['/', '/redzone', '/brackets', '/teams', '/standings', '/awards'].includes(n.to)).map((n) => (
+        {NAV.filter((n) => ['/', '/league', '/brackets', '/teams', '/standings', '/awards'].includes(n.to)).map((n) => (
           <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `m-tab ${isActive ? 'on' : ''}`}><Icon name={n.icon} size={24} /><span>{n.label}</span></NavLink>
         ))}
       </nav>
@@ -85,9 +86,11 @@ function Routed() {
   const loc = useLocation();
   const { current, dismiss } = useAlertQueue(f.state, { enabled: (f.state?.settings.alertsEnabled ?? true) && !loc.pathname.startsWith('/tv'), cooldownMs: (f.state?.settings.alertCooldownSeconds ?? 8) * 1000 });
   if (loc.pathname.startsWith('/tv')) return f.state ? <TVMode /> : <Loading />;
-  const content = !f.state ? (loc.pathname.startsWith('/admin') ? <Admin /> : <Loading />) : (
+  // The homepage handles its own loading and no-data states ("INSERT COIN...", "NO LOSER YET").
+  const content = loc.pathname === '/' ? <ShamePage /> : !f.state ? (loc.pathname.startsWith('/admin') ? <Admin /> : <Loading />) : (
     <Routes>
-      <Route path="/" element={mobile ? <MobileAllGames /> : <Dashboard />} />
+      <Route path="/" element={<ShamePage />} />
+      <Route path="/league" element={mobile ? <MobileAllGames /> : <Dashboard />} />
       <Route path="/redzone" element={mobile ? <MobileAllGames /> : <RedZonePage />} />
       <Route path="/matchup/:id" element={mobile ? <MobileMatchup /> : <Dashboard />} />
       <Route path="/matchups" element={<Matchups />} />
@@ -101,7 +104,7 @@ function Routed() {
       <Route path="/history" element={<History />} />
       <Route path="/ceremony/:kind" element={<CeremonyPage />} />
       <Route path="/admin" element={<Admin />} />
-      <Route path="*" element={<div className="page">Page not found. <Link to="/" className="gold">Back to the broadcast</Link></div>} />
+      <Route path="*" element={<div className="page">Page not found. <Link to="/league" className="gold">Back to the broadcast</Link></div>} />
     </Routes>
   );
   const Shell = mobile ? MobileShell : DesktopShell;

@@ -8,6 +8,7 @@ import { BRAND, brandSubParts } from '../brand';
 
 export const NAV = [
   { to: '/', label: 'Home', icon: 'home', end: true },
+  { to: '/league', label: 'League', icon: 'football' },
   { to: '/redzone', label: 'RedZone', icon: 'redzone' },
   { to: '/brackets', label: 'Brackets', icon: 'trophy' },
   { to: '/matchups', label: 'Matchups', icon: 'vs' },

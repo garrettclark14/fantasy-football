@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('desktop dashboard shows brackets, standings, 4 matchups and the Matchup Cast', async ({ page }) => {
-  await page.goto('/?feed=sim');
+  await page.goto('/league?feed=sim');
   await expect(page.locator('.mcard')).toHaveCount(4);
   await expect(page.getByText('CHAMPIONSHIP BRACKET').first()).toBeVisible();
   await expect(page.getByText('TOILET BOWL BRACKET').first()).toBeVisible();
@@ -15,14 +15,14 @@ test('desktop dashboard shows brackets, standings, 4 matchups and the Matchup Ca
 });
 
 test('clicking a matchup card routes the Matchup Cast to it', async ({ page }) => {
-  await page.goto('/?feed=sim');
+  await page.goto('/league?feed=sim');
   await page.locator('.mcard').nth(3).click();
   await expect(page).toHaveURL(/\/matchup\//);
 });
 
 test('top navigation reaches every section', async ({ page }) => {
   await page.goto('/');
-  for (const [label, url] of [['BRACKETS', /brackets/], ['STANDINGS', /standings/], ['AWARDS', /awards/], ['HISTORY', /history/], ['TEAMS', /teams/]] as const) {
+  for (const [label, url] of [['LEAGUE', /\/league/], ['BRACKETS', /brackets/], ['STANDINGS', /standings/], ['AWARDS', /awards/], ['HISTORY', /history/], ['TEAMS', /teams/]] as const) {
     await page.getByRole('link', { name: label }).first().click();
     await expect(page).toHaveURL(url);
   }
