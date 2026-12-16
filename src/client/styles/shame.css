@@ -1,0 +1,88 @@
+/* Wall of Shame homepage: arcade cabinet look. Press Start 2P is self-hosted (SIL OFL, see shame/fonts). */
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal; font-weight: 400; font-display: block;
+  src: url('../shame/fonts/press-start-2p-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal; font-weight: 400; font-display: block;
+  src: url('../shame/fonts/press-start-2p-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+.shame-page {
+  --a-bg: #0a0a1f; --a-bg2: #141438; --a-pink: #ff2e88; --a-cyan: #29e7ff; --a-yellow: #ffe23d; --a-green: #3dff6e;
+  --arcade: 'Press Start 2P', ui-monospace, Menlo, Consolas, monospace;
+  display: grid; gap: 14px; justify-items: center; padding: 14px 16px 28px; width: 100%; max-width: 100%; min-width: 0;
+}
+.shame-cabinet {
+  width: 100%; max-width: 1300px; display: flex; justify-content: center; min-width: 0;
+}
+.shame-screen {
+  position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: var(--a-bg);
+  border-radius: 6px; overflow: hidden;
+  box-shadow: 0 0 0 3px #26264f, 0 0 0 6px #0c0c22, 0 0 40px rgba(255, 46, 136, 0.25), 0 0 80px rgba(41, 231, 255, 0.12);
+}
+.shame-screen canvas {
+  display: block; width: 100%; height: 100%;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+}
+/* CRT: faint scanlines and a soft vignette, light enough to keep text readable. */
+.shame-screen .crt {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.16) 2px 3px),
+    radial-gradient(ellipse 75% 70% at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.45) 100%);
+}
+.shame-screen.message, .shame-screen .message {
+  display: grid; place-content: center; gap: 14px; text-align: center; padding: 16px;
+}
+.shame-screen .message.overlay { position: absolute; inset: 0; background: var(--a-bg); }
+.arcade-msg { margin: 0; font-family: var(--arcade); color: var(--a-yellow); font-size: clamp(14px, 3.4vw, 34px); letter-spacing: .04em; text-shadow: 3px 3px 0 #05050f, 0 0 18px rgba(255, 226, 61, .35); }
+.arcade-sub { margin: 0; font-family: var(--arcade); color: var(--a-cyan); font-size: clamp(8px, 1.3vw, 13px); line-height: 1.8; max-width: 46ch; }
+/* One blink per second (well under the 2 per second limit). */
+.arcade-msg.blink { animation: arcadeBlink 1s steps(1, end) infinite; }
+@keyframes arcadeBlink { 50% { opacity: .25 } }
+
+.shame-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; max-width: 1300px; }
+.arcade-btn {
+  font-family: var(--arcade); font-size: 12px; line-height: 1.4; letter-spacing: .02em; text-transform: uppercase;
+  color: var(--a-cyan); background: var(--a-bg); border: 3px solid var(--a-cyan); border-radius: 0;
+  padding: 12px 14px; box-shadow: 4px 4px 0 #05050f; cursor: pointer; text-align: center; min-height: 44px;
+}
+.arcade-btn:hover { background: var(--a-bg2); }
+.arcade-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #05050f; }
+.arcade-btn:focus-visible { outline: 3px solid var(--a-yellow); outline-offset: 3px; }
+.arcade-btn.enter { color: #05050f; background: var(--a-yellow); border-color: var(--a-yellow); }
+.arcade-btn.enter:hover { background: #fff07a; }
+.arcade-btn.on { color: var(--a-green); border-color: var(--a-green); }
+
+.shame-card {
+  width: 100%; max-width: 760px; background: rgba(10, 10, 31, .92); border: 2px solid #26264f; padding: 14px 16px;
+  font-family: var(--body); color: #e8e8ff; overflow-wrap: anywhere;
+}
+.shame-card-title { margin: 0 0 8px; font-family: var(--arcade); font-size: 11px; color: var(--a-pink); line-height: 1.6; }
+.shame-losers { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.shame-losers li { font-size: 17px; }
+.shame-losers .t { font-weight: 600; color: var(--a-yellow); }
+.shame-losers .m { color: #b8b8e0; }
+.shame-losers .p { font-weight: 600; color: var(--a-cyan); white-space: nowrap; }
+.shame-due { margin: 10px 0 0; color: var(--a-green); font-weight: 600; }
+.shame-all { margin-top: 10px; color: #b8b8e0; }
+.shame-all summary { cursor: pointer; font-weight: 600; }
+.shame-all ol { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 3px; }
+.shame-all li span.m { color: #8a8ab0; font-size: 14px; }
+.shame-all li b { color: #fff; }
+.shame-card .small { font-size: 13px; margin: 8px 0 0; }
+
+@media (max-width: 900px) {
+  .shame-page { padding: 4px 0 12px; gap: 12px; }
+  .arcade-btn { font-size: 10px; padding: 11px 10px; flex: 1 1 100%; }
+  .shame-card { padding: 12px; }
+  .shame-losers li { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade-msg.blink { animation: none; }
+}

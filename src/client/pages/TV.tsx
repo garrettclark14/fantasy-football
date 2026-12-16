@@ -14,7 +14,7 @@ export function TVMode() {
   const { state } = useLeague();
   const navigate = useNavigate();
   // TV mode usually opens in its own window; Home closes that window, or goes back to the dashboard.
-  const goHome = () => { if (window.opener && !window.opener.closed) window.close(); else navigate('/'); };
+  const goHome = () => { if (window.opener && !window.opener.closed) window.close(); else navigate('/league'); };
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.fullscreenElement) goHome(); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); });
   const ms = useMemo(() => (state ? activeMatchups(state) : []), [state]);
   const [i, setI] = useState(0);

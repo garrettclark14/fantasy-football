@@ -9,7 +9,7 @@ test('live feed never shows simulation labels; sim feed always does', async ({ p
 });
 
 test('no horizontal overflow on key pages', async ({ page }) => {
-  for (const p of ['/?feed=sim', '/brackets?feed=sim', '/standings', '/awards?feed=sim', '/teams/6', '/history']) {
+  for (const p of ['/', '/?feed=sim', '/league?feed=sim', '/brackets?feed=sim', '/standings', '/awards?feed=sim', '/teams/6', '/history']) {
     await page.goto(p);
     await page.waitForTimeout(600);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

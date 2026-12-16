@@ -8,7 +8,7 @@ export default defineConfig({
   build: { outDir: '../../dist', emptyOutDir: true },
   server: {
     port: 5173,
-    proxy: { '/api': { target: 'http://localhost:8787', changeOrigin: false } },
+    proxy: { '^/api/': { target: 'http://localhost:8787', changeOrigin: false } },
   },
   test: { root: '.', include: ['tests/unit/**/*.test.ts'] },
 } as any);
